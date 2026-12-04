@@ -1,0 +1,5 @@
+Sunshine Mono by SunWorks
+Based on Iosevka, Source Han Sans, and Fira Code.
+Font software licensed under SIL Open Font License 1.1.
+Original copyrights and license texts are retained in licenses/ and embedded font metadata.
+Source: https://github.com/bryannamd/sunshine-mono
