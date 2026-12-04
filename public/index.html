@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunshine Mono 햇살코드: 한글과 영문, 같은 리듬으로</title>
-<meta name="description" content="Sunshine Mono(햇살코드)는 코드 편집기와 터미널을 위한 한영 고정폭 폰트예요. 영문 1칸, 한글 2칸, Regular와 Bold, Fira Code 연산자 리거처를 담았어요. SIL OFL 1.1.">
+<title>Sunshine Mono 햇살코드: 한글 주석이 따로 놀지 않는 코딩 폰트</title>
+<meta name="description" content="영문 1칸, 한글 2칸으로 줄이 딱 맞는 한영 고정폭 코딩 폰트예요. 진짜 Regular·Bold와 Fira Code 연산자 리거처를 넣었고, SIL OFL 1.1이라 무료로 쓸 수 있어요.">
 <link rel="canonical" href="https://font.sunw.kr/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sunshine Mono">
 <meta property="og:title" content="Sunshine Mono 햇살코드">
-<meta property="og:description" content="한글과 영문, 같은 리듬으로. 코드 편집기와 터미널을 위한 한영 고정폭 폰트예요.">
+<meta property="og:description" content="영문 옆에서 한글 주석만 혼자 굵고 헐렁해 보이길래 직접 만든 코딩 폰트예요.">
 <meta property="og:url" content="https://font.sunw.kr/">
 <meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#f4eddf">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/SunshineMono-Regular-core.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/SunshineMono-Bold-core.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/sunshine-mono.css">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,9 +26,10 @@
   <a class="brand" href="#top">Sunshine Mono</a>
   <nav aria-label="주요 메뉴">
     <a href="#try">써 보기</a>
-    <a href="#features">특징</a>
+    <a href="#features">맞춘 것</a>
+    <a href="#story">고친 기록</a>
+    <a href="#status">남은 숙제</a>
     <a href="#install">설치</a>
-    <a href="#story">만든 기록</a>
   </nav>
 </header>
 
@@ -38,27 +40,32 @@
       <span class="hero-en">Sunshine Mono</span>
       <span class="hero-ko">햇살코드</span>
     </h1>
-    <p class="tagline">한글과 영문, 같은 리듬으로.</p>
-    <p class="lead">코드 편집기와 터미널을 위한 한영 고정폭 폰트예요. 영문은 1칸, 한글은 2칸을 차지해서 섞어 써도 줄이 맞아요.</p>
-    <div class="actions">
-      <a class="btn btn-ink" href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.1">v0.5.1 내려받기</a>
-      <a class="btn btn-line" href="https://github.com/bryannamd/sunshine-mono">GitHub에서 보기</a>
+    <div class="hero-copy">
+      <p class="tagline">한글 주석이 혼자 튀지 않게.</p>
+      <p class="lead">영문 코드는 가늘고 촘촘한데, 옆에 단 한글 주석만 혼자 굵고 헐렁해 보여요. 자꾸 거슬려서 직접 만든 한영 고정폭 폰트예요. 영문 1칸에 한글 2칸이라, 한글 변수를 섞어도 세로줄이 안 밀려요.</p>
+      <div class="actions">
+        <a class="btn btn-ink" href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.1">v0.5.1 내려받기</a>
+        <a class="btn btn-line" href="https://github.com/bryannamd/sunshine-mono">GitHub에서 소스 보기</a>
+      </div>
     </div>
   </section>
 
   <section class="try" id="try" aria-labelledby="try-title">
-    <h2 id="try-title">직접 써 보기</h2>
-    <p class="note">아래 코드는 고칠 수 있어요. 원하는 글자를 입력해 보세요.</p>
-    <div class="controls" role="group" aria-label="미리보기 설정">
-      <label class="size">
-        <span>크기 <output id="size-out" for="size">16px</output></span>
-        <input id="size" type="range" min="12" max="32" step="1" value="16">
-      </label>
-      <button type="button" class="toggle" id="bold" aria-pressed="false">Bold</button>
-      <button type="button" class="toggle" id="light" aria-pressed="false">밝은 배경</button>
-      <button type="button" class="toggle" id="liga" aria-pressed="true">리거처</button>
-    </div>
-    <textarea id="editor" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="미리보기 코드" rows="12">// 장바구니 합계를 계산해요
+    <h2 id="try-title">자기 코드부터 쳐 보세요</h2>
+    <p class="note">그냥 그림 아니고 진짜 입력창이에요. 평소 쓰던 한글 주석이나 변수 이름을 바로 쳐 보세요.</p>
+    <div class="editor-frame" id="editor-frame">
+      <div class="controls" role="group" aria-label="미리보기 설정">
+        <label class="size">
+          <span>크기 <output id="size-out" for="size">16px</output></span>
+          <input id="size" type="range" min="12" max="32" step="1" value="16">
+        </label>
+        <div class="toggles">
+          <button type="button" class="toggle" id="bold" aria-pressed="false">Bold</button>
+          <button type="button" class="toggle" id="light" aria-pressed="false">밝은 배경</button>
+          <button type="button" class="toggle" id="liga" aria-pressed="true">리거처</button>
+        </div>
+      </div>
+      <textarea id="editor" class="editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="미리보기 코드" rows="12">// 장바구니 합계를 계산해요
 const 합계 = (items) => items
   .filter((x) => x.수량 != 0)
   .reduce((acc, x) => acc + x.가격 * x.수량, 0);
@@ -67,79 +74,215 @@ if (합계(cart) <= 50000) {
   console.log("배송비 3,000원이 붙어요");
 }
 
-// 0O 1Il -> 헷갈리지 않아요
-const 뿔 = "뚫";  // 작은 크기 받침 여백</textarea>
+// 0O 1Il, 이제 안 헷갈려요
+const 뿔 = "뚫";  // 12px로 줄여서 받침을 보세요</textarea>
+    </div>
   </section>
 
   <section class="features" id="features" aria-labelledby="features-title">
-    <h2 id="features-title">특징</h2>
-
-    <article class="feature">
-      <div class="feature-text">
-        <h3>영문 1칸, 한글 2칸</h3>
-        <p>영문은 550 units, 한글은 1100 units예요. 너비가 정확히 1:2라서 한글과 영문이 섞인 줄도 세로로 맞아요. 현대 한글 11,172자를 모두 담았어요.</p>
-      </div>
-      <pre class="specimen cells"><code>let 이름 = "Sun";
+    <h2 id="features-title">이렇게 맞췄어요</h2>
+    <div class="sheet">
+      <article class="spec spec-wide">
+        <pre class="specimen dark cells"><code>let 이름 = "Sun";
 let 나이 = 12;
 let ok   = true;</code></pre>
-    </article>
+        <div class="spec-text">
+          <h3>영문 1칸, 한글 2칸</h3>
+          <p>영문은 550 units, 한글은 1100 units. 딱 1:2예요. 한글 변수가 중간에 끼어도 세로줄이 안 밀리고, 현대 한글 11,172자를 빠짐없이 담았어요.</p>
+        </div>
+      </article>
 
-    <article class="feature">
-      <div class="feature-text">
-        <h3>헷갈리는 글자 구분</h3>
-        <p>숫자 <code>0</code>에는 가운데 점이 있어요. <code>1</code>, <code>I</code>, <code>l</code>도 모양이 서로 달라요.</p>
-      </div>
-      <p class="specimen big">0 O 1 I l</p>
-    </article>
+      <article class="spec">
+        <p class="specimen paper big">0 O 1 I l</p>
+        <div class="spec-text">
+          <h3>0과 O, 1과 l은 확실히 다르게</h3>
+          <p><code>0</code> 한가운데에 점을 찍었어요. <code>1</code>은 아래 받침을 댔고, <code>l</code>은 오른쪽으로 꼬리를 뺐어요. <code>I</code>는 원래 위아래 가로획이 있어서 그대로 뒀고요.</p>
+        </div>
+      </article>
 
-    <article class="feature">
-      <div class="feature-text">
-        <h3>받침 왼쪽 아래 라운딩</h3>
-        <p>받침 ㄴ, ㄷ, ㄹ, ㅁ, ㅂ과 이 자음이 왼쪽에 오는 겹받침의 왼쪽 아래 모서리를 둥글게 다듬었어요. v0.4.1에서 반경을 키우고 굵기마다 5,985자로 넓혔어요.</p>
-      </div>
-      <p class="specimen big round" lang="ko">안 곧 일 감 밥 삶</p>
-    </article>
+      <article class="spec">
+        <p class="specimen paper big round" lang="ko">안 곧 일 감 밥 삶</p>
+        <div class="spec-text">
+          <h3>받침 모서리가 살짝 둥글어요</h3>
+          <p>ㄴ, ㄷ, ㄹ, ㅁ, ㅂ 받침과 이 자음이 왼쪽에 오는 겹받침의 왼쪽 아래 모서리를 둥글게 깎았어요. 굵기마다 5,985자나 손댔지만 14px에서는 반경이 1.2~1.6px 정도예요. 크게 키워야 티가 나요.</p>
+        </div>
+      </article>
 
-    <article class="feature">
-      <div class="feature-text">
-        <h3>Fira Code 연산자 리거처</h3>
-        <p>Fira Code 6.2의 연산자 문맥 치환을 옮겨 왔어요. 리거처를 끄면 원래 글자가 그대로 보여요. 너비는 켜도 꺼도 같아요.</p>
-      </div>
-      <div class="specimen liga-table" role="table" aria-label="리거처 끔과 켬 비교">
-        <div role="row" class="liga-head"><span role="columnheader">끔</span><span role="columnheader">켬</span></div>
-        <div role="row"><span role="cell" class="off">!= =&gt; -&gt;</span><span role="cell">!= =&gt; -&gt;</span></div>
-        <div role="row"><span role="cell" class="off">&lt;= &gt;= ===</span><span role="cell">&lt;= &gt;= ===</span></div>
-        <div role="row"><span role="cell" class="off">|&gt; :: &lt;!--</span><span role="cell">|&gt; :: &lt;!--</span></div>
-      </div>
-    </article>
+      <article class="spec spec-wide">
+        <div class="specimen dark liga-table" role="table" aria-label="리거처 끔과 켬 비교">
+          <div role="row" class="liga-head"><span role="columnheader">끔</span><span role="columnheader">켬</span></div>
+          <div role="row"><span role="cell" class="off">!= =&gt; -&gt;</span><span role="cell">!= =&gt; -&gt;</span></div>
+          <div role="row"><span role="cell" class="off">&lt;= &gt;= ===</span><span role="cell">&lt;= &gt;= ===</span></div>
+          <div role="row"><span role="cell" class="off">|&gt; :: &lt;!--</span><span role="cell">|&gt; :: &lt;!--</span></div>
+        </div>
+        <div class="spec-text">
+          <h3>연산자는 Fira Code처럼</h3>
+          <p><code>!=</code>, <code>=&gt;</code>, <code>-&gt;</code> 같은 연산자를 한 기호로 이어 그려요. Fira Code 6.2 규칙을 예외 조건까지 그대로 옮겨 왔어요. 리거처를 끄면 원래 글자로 돌아가고, 켜든 끄든 칸 너비는 똑같아요.</p>
+        </div>
+      </article>
 
-    <article class="feature">
-      <div class="feature-text">
-        <h3>작은 크기의 한글 여백</h3>
-        <p>v0.5.1에서 복잡한 받침 위 여백과, 겹받침·쌍받침·일부 쌍초성의 좌우 부품 사이 여백을 조정했어요. 모음 위치와 획 두께는 그대로 두고 Regular 5,927자, Bold 5,770자를 다듬었어요. 읽기 속도를 잰 결과는 아니에요.</p>
-      </div>
-      <div class="specimen sizes" lang="ko">
-        <p style="font-size:12px"><span>12px</span> 뿔 뚫 값 읽 닭 앉</p>
-        <p style="font-size:14px"><span>14px</span> 뿔 뚫 값 읽 닭 앉</p>
-        <p style="font-size:16px"><span>16px</span> 뿔 뚫 값 읽 닭 앉</p>
-      </div>
-    </article>
+      <article class="spec">
+        <div class="specimen paper sizes" lang="ko">
+          <p style="font-size:12px"><span>12px</span>뿔 뚫 값 읽 닭 앉</p>
+          <p style="font-size:14px"><span>14px</span>뿔 뚫 값 읽 닭 앉</p>
+          <p style="font-size:16px"><span>16px</span>뿔 뚫 값 읽 닭 앉</p>
+        </div>
+        <div class="spec-text">
+          <h3>작은 글씨에서 받침이 덜 뭉쳐요</h3>
+          <p>뿔, 뚫처럼 획이 빽빽한 글자는 12~16px에서 뭉치기 쉬워요. 글자 크기와 획 두께는 안 건드리고, 받침만 아래로 내리고 좌우 부품을 벌렸어요. Regular 5,927자, Bold 5,770자를 손봤어요. 모양을 고친 글자 수일 뿐, 읽기 속도를 따로 재 보지는 않았어요.</p>
+        </div>
+      </article>
 
-    <article class="feature">
-      <div class="feature-text">
-        <h3>실제 두 굵기</h3>
-        <p>Regular 400과 Bold 700을 따로 만들었어요. 편집기와 터미널이 글씨를 억지로 두껍게 그리지 않고, 실제 Bold 글꼴로 보여 줘요.</p>
-      </div>
-      <div class="specimen weights" lang="ko">
-        <p class="w400"><span>400</span> 햇살코드 Sunshine</p>
-        <p class="w700"><span>700</span> 햇살코드 Sunshine</p>
-      </div>
-    </article>
+      <article class="spec">
+        <div class="specimen paper weights" lang="ko">
+          <p class="w400"><span>400</span>햇살코드 Sunshine</p>
+          <p class="w700"><span>700</span>햇살코드 Sunshine</p>
+        </div>
+        <div class="spec-text">
+          <h3>진짜 Bold</h3>
+          <p>Regular 400과 Bold 700을 따로 만들었어요. 편집기가 Regular를 억지로 부풀려 그릴 일이 없어요.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="story" id="story" aria-labelledby="story-title">
+    <h2 id="story-title">쓰다 거슬려서 고친 기록</h2>
+    <p class="story-lead">처음부터 마음에 들게 나온 버전은 없었어요. 써 보다 눈에 걸리는 게 생기면, 그 부분만 고쳐서 새 버전을 올렸어요.</p>
+    <ol class="chapters">
+      <li>
+        <h3><span class="v">준비</span> <span class="t">있는 폰트부터 써 봤어요</span></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>한글 주석이 자꾸 눈에 걸렸어요. 그래도 마음에 드는 폰트가 이미 있다면 그걸 쓰면 되죠.</dd>
+          <dt>고친 것</dt>
+          <dd>Jetendard, Sarasa Mono K, Monoplex KR을 같은 조건에 띄워 놓고 비교했어요. 그러다 Pretendard, SUIT, Wanted Sans의 한글 바탕이 모두 본고딕(Source Han Sans)이라는 걸 알았죠. 이름이 셋이라고 한글 모양까지 셋은 아니더라고요.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><span class="v">시안</span> <span class="t">영문 넷에 같은 한글을 붙였어요</span></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>한글은 정했는데, 어떤 영문 옆에 붙여야 덜 어색할지 감이 안 왔어요.</dd>
+          <dt>고친 것</dt>
+          <dd>Source Han Sans K 한글에 JetBrains Mono, Iosevka, Cascadia Mono, Fira Code를 각각 붙여 시안 넷을 만들었어요. 한글 11,172자의 가로:세로 중앙값 약 0.885에 같은 가로 배율을 걸어 약 0.85로 먼저 맞췄고요. 폰트 이름을 가린 채 크기와 배경을 바꿔 보며 고른 게 Iosevka예요. 폭과 자형을 빌드 설정으로 바꿀 수 있어 한글에 맞추기 좋았어요.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><span class="v">문자 구분</span> <span class="t">0, 1, l</span></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>코드 안에서 <code>0</code>과 <code>O</code>, <code>1</code>과 <code>I</code>와 <code>l</code>이 비슷하게 보이면 한 번씩 꼭 멈칫하게 돼요.</dd>
+          <dt>고친 것</dt>
+          <dd>Iosevka 자형 옵션을 골라 <code>0</code>에는 가운데 점을 찍고, <code>1</code>에는 아래 받침을 댔어요. <code>l</code>은 오른쪽으로 꼬리를 뺐고요. 다른 영문까지 실수로 바뀌지 않았는지, 바뀐 윤곽이 딱 이 세 글자뿐인지 자동 검사로 확인했어요.</dd>
+        </dl>
+        <figure class="overlay">
+          <img src="overlays/01-zero-one-l.svg" width="2330" height="1460" style="max-width:511px" loading="lazy" decoding="async" alt="0, 1, l의 변경 전후 겹침. 0에 가운데 점, 1에 아래 받침, l에 오른쪽 꼬리가 생겼다.">
+          <figcaption>
+            <span class="legend" aria-hidden="true"><span class="k-before">변경 전</span><span class="k-after">변경 후</span></span>
+            전후를 겹친 그림이에요. ASCII에서 윤곽이 바뀐 건 <code>0</code>, <code>1</code>, <code>l</code> 세 글자뿐이에요.
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.3.0"><span class="v">0.3.0</span> <span class="t">진짜 Bold로 첫 공개</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>Bold 파일이 없으면 편집기가 글씨를 억지로 두껍게 그려요. 그러면 획이 뭉개지죠.</dd>
+          <dt>고친 것</dt>
+          <dd>Iosevka의 진짜 Regular 400과 Bold 700을 가져왔어요. 한글 굵기는 영문 H와 한글 ㅁ의 획 두께를 재서 맞췄고, 기준 획 차이를 3% 안으로 넣었어요. 공개 전에는 두 굵기, 8개 크기로 한글 11,172자와 ASCII 95자를 FreeType 엄격 모드로 그려 봤어요. 180,272번 그려서 오류 0개. 작은 크기용 힌팅도 넣었지만 아직 규칙으로 자동 생성한 실험 단계예요.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.4.0"><span class="v">0.4.0</span> <span class="t">한글이 무거웠어요</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>공개하고 나니 한글이 무겁고, 영문보다 글자 사이가 벌어져 보인다는 이야기가 나왔어요.</dd>
+          <dt>고친 것</dt>
+          <dd>한글 가로:세로 비율 목표를 0.85에서 0.884로 넓히고, 더 가는 굵기를 골랐어요. 한글 기준 획은 영문 H의 92.5%를 목표로 잡았고요. 영문 윤곽과 칸 너비는 건드리지 않았어요.</dd>
+        </dl>
+      </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.4.1"><span class="v">0.4.1</span> <span class="t">받침 모서리를 더 둥글게</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>0.3.0부터 넣은 받침 라운딩이 너무 소심했어요. 직선이 짧은 겹받침은 아예 빠지기도 했고요.</dd>
+          <dt>고친 것</dt>
+          <dd>반경을 Regular 88, Bold 112 units로 넉넉히 키웠어요. 빠졌던 겹받침까지 챙겨서 총 15종, 굵기마다 5,985자를 다듬었어요.</dd>
+        </dl>
+        <figure class="overlay">
+          <img src="overlays/02-batchim-round.svg" width="2660" height="2900" style="max-width:422px" loading="lazy" decoding="async" alt="받침 왼쪽 아래 모서리의 0.4.0과 0.4.1 겹침. 0.4.1에서 모서리 반경이 커졌다.">
+          <figcaption>
+            <span class="legend" aria-hidden="true"><span class="k-before">0.4.0</span><span class="k-after">0.4.1</span></span>
+            0.4.0과 0.4.1 비교예요. 왼쪽 아래 모서리만 깎였고 나머지는 그대로예요. 14px Regular 기준 약 1.2px이라, 이렇게 키워 놔야 잘 보여요.
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.4.2"><span class="v">0.4.2</span> <span class="t">영문 끝이 너무 말려 있었어요</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>한글을 잡아 놓고 나니, 이번엔 영문 <code>f t r j l J</code> 끝이 유난히 말려 있는 게 눈에 걸렸어요.</dd>
+          <dt>고친 것</dt>
+          <dd>꺾이는 끝을 짧은 원호로 다시 그리고, <code>r</code>은 덜 말린 대체 자형으로 바꿨어요. 애써 다듬은 한글을 혹시 건드렸을까 봐, 한글 윤곽과 힌팅은 0.4.1과 바이트 단위로 같은지 검사했어요.</dd>
+        </dl>
+        <figure class="overlay">
+          <img src="overlays/03-latin-curves.svg" width="2330" height="2900" style="max-width:370px" loading="lazy" decoding="async" alt="영문 f, t, r, j, l, J의 0.4.1과 0.4.2 겹침. 0.4.2에서 끝 곡선이 짧고 덜 말렸다.">
+          <figcaption>
+            <span class="legend" aria-hidden="true"><span class="k-before">0.4.1</span><span class="k-after">0.4.2</span></span>
+            끝부분 갈고리만 짧게 줄였어요. <code>O</code>, <code>C</code>, <code>S</code>처럼 글자 뼈대가 되는 기본 곡선은 그대로예요.
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.0"><span class="v">0.5.0</span> <span class="t">Fira Code 리거처를 가져왔어요</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd><code>!=</code>, <code>=&gt;</code>, <code>-&gt;</code>를 한 기호로 이어 보고 싶었어요.</dd>
+          <dt>고친 것</dt>
+          <dd>Fira Code 6.2의 연산자·구두점 문맥 치환 규칙을 원본 예외까지 그대로 옮겼어요. 영문과 숫자 치환은 뺐고요. 가져온 기호들은 칸 너비 550 units, 연산자 중심선 340 units에 맞게 다시 잡았어요.</dd>
+        </dl>
+        <figure class="overlay">
+          <img src="overlays/04-ligatures.svg" width="3980" height="1460" style="max-width:872px" loading="lazy" decoding="async" alt="연산자 !=, =>, -> 의 리거처 끔과 켬 겹침. 이어진 기호도 같은 칸 너비를 차지한다.">
+          <figcaption>
+            <span class="legend" aria-hidden="true"><span class="k-before">끔</span><span class="k-after">켬</span></span>
+            리거처를 끈 모양과 켠 모양이에요. 기호는 하나로 이어져도 차지하는 칸 수는 똑같아요.
+          </figcaption>
+        </figure>
+      </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.1"><span class="v">0.5.1</span> <span class="t">작은 크기에서 받침이 붙어 보였어요</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>12~16px로 줄여 보니 뿔, 뚫처럼 획 많은 글자가 뭉쳐 보였어요. 아예 원본부터 모음 아래 획과 받침이 닿아 있는 글자도 있었고요.</dd>
+          <dt>고친 것</dt>
+          <dd>글자를 줄이거나 가늘게 빼면 획이 약해져요. 그래서 크기는 그대로 둔 채 받침을 기본 18 units 아래로 내리고(모음과 겹친 글자는 최대 48 units), 겹받침과 쌍받침의 좌우 부품을 벌렸어요. Regular 5,927자, Bold 5,770자에서 부품 위치를 옮겼어요. 읽기 속도가 달라졌는지 잰 숫자는 아니에요.</dd>
+        </dl>
+        <figure class="overlay">
+          <img src="overlays/05-small-batchim.svg" width="2660" height="1460" style="max-width:583px" loading="lazy" decoding="async" alt="뿔, 뚫의 0.5.0과 0.5.1 겹침. 0.5.1에서 받침이 아래로 내려가고 겹받침 좌우 간격이 넓어졌다.">
+          <figcaption>
+            <span class="legend" aria-hidden="true"><span class="k-before">0.5.0</span><span class="k-after">0.5.1</span></span>
+            뿔과 뚫의 전후를 겹쳐 봤어요. 크기와 획 두께는 그대로인데, 받침이 살짝 내려가고 좌우 틈이 조금 벌어졌어요.
+          </figcaption>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="status" id="status" aria-labelledby="status-title">
+    <h2 id="status-title">아직 남은 숙제예요</h2>
+    <ul class="todo">
+      <li><strong>먼저 다듬는 곳:</strong> <span>macOS의 VS Code와 터미널이에요. Windows는 그다음이에요.</span></li>
+      <li><strong>확인한 것:</strong> <span>두 굵기, 8개 크기로 FreeType 엄격 렌더링 180,272번을 돌렸고, macOS CoreText 표본도 비교했어요.</span></li>
+      <li><strong>아직인 것:</strong> <span>실제 앱마다 띄워 보는 일과 Windows DirectWrite 화면 확인이 남았어요. 오래 써 본 뒤에 Regular와 Bold 균형도 다시 잡아야 해요.</span></li>
+      <li><strong>한글 힌팅:</strong> <span>규칙으로 만든 실험 단계예요. 11,172자를 하나씩 손으로 다듬지는 않았어요.</span></li>
+    </ul>
+    <p class="note">이상한 글자를 찾으면 <a href="https://github.com/bryannamd/sunshine-mono/issues">GitHub 이슈</a>로 알려 주세요.</p>
   </section>
 
   <section class="install" id="install" aria-labelledby="install-title">
-    <h2 id="install-title">설치</h2>
-    <p class="note">릴리스에서 ZIP을 내려받아 풀어요. <code>SunshineMono-Regular.ttf</code>와 <code>SunshineMono-Bold.ttf</code> 두 파일을 설치해요. WOFF2는 웹사이트용이에요.</p>
+    <h2 id="install-title">TTF 두 개만 깔면 돼요</h2>
+    <p class="note">릴리스 ZIP을 풀면 파일이 몇 개 나오는데, <code>SunshineMono-Regular.ttf</code>와 <code>SunshineMono-Bold.ttf</code> 두 개만 함께 설치하면 돼요. WOFF2는 웹사이트용이에요.</p>
     <div class="os">
       <div>
         <h3>macOS</h3>
@@ -159,10 +302,10 @@ let ok   = true;</code></pre>
       </div>
     </div>
     <h3>VS Code 설정</h3>
-    <p class="note"><code>settings.json</code>에 붙여 넣어요. 터미널의 리거처 지원은 앱마다 달라요.</p>
+    <p class="note"><code>settings.json</code>에 붙여 넣어요. 터미널에서 리거처가 보이는지는 앱마다 달라요.</p>
     <div class="code-block">
       <button type="button" class="copy" id="copy" data-target="vscode-json">복사</button>
-      <pre id="vscode-json"><code>{
+      <pre id="vscode-json" tabindex="0"><code>{
   "editor.fontFamily": "'Sunshine Mono', monospace",
   "editor.fontSize": 14,
   "editor.fontWeight": "400",
@@ -176,63 +319,10 @@ let ok   = true;</code></pre>
     </div>
   </section>
 
-  <section class="story" id="story" aria-labelledby="story-title">
-    <h2 id="story-title">만든 기록</h2>
-    <p class="story-lead">코드를 오래 보다 보면 한글 주석이 자꾸 눈에 걸려요. 영문 코드는 가늘고 촘촘한데, 그 옆 한글은 혼자 굵고 헐렁해 보이거든요. 그래서 한글과 영문이 같은 리듬으로 읽히는 코딩 폰트를 직접 만들기로 했어요.</p>
-    <ol class="chapters">
-      <li>
-        <h3><span class="v">준비</span> 있는 폰트부터 써 봤어요</h3>
-        <p>한글을 지원하는 코딩 폰트는 이미 여럿 있어요. Jetendard, Sarasa Mono K, Monoplex KR을 설치하고 같은 코드, 같은 크기, 같은 행간으로 비교했어요. 마음에 드는 폰트가 있으면 새로 만들 이유가 없으니까요.</p>
-        <p>비교하다 보니 Pretendard, SUIT, Wanted Sans는 이름이 달라도 한글 바탕이 모두 본고딕(Source Han Sans)이었어요. 이름만 보고 고르면 서로 다른 디자인을 비교한다고 착각하기 쉬워요.</p>
-      </li>
-      <li>
-        <h3><span class="v">시안</span> 영문 네 가지에 같은 한글을 붙였어요</h3>
-        <p>한글은 Source Han Sans K로 고정하고, 영문은 JetBrains Mono, Iosevka, Cascadia Mono, Fira Code로 시안 네 개를 만들었어요. 현대 한글 11,172자의 가로:세로 비율을 재 보니 중앙값이 약 0.885였어요. 모든 글자에 같은 가로 배율을 적용해 약 0.85로 맞췄어요.</p>
-        <p>이름을 가리고 크기와 배경을 바꿔 가며 본 끝에 Iosevka를 골랐어요. 폭과 자형을 빌드 설정으로 바꿀 수 있어서 한글에 맞추기 좋았어요. 이어서 <code>0</code>에 점을 찍고 <code>1</code>, <code>l</code>의 모양을 바꿔 헷갈리는 글자를 정리했어요.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.3.0"><span class="v">0.3.0</span> 진짜 Bold로 첫 공개</a></h3>
-        <p>프로그램이 억지로 두껍게 그린 Bold는 획이 뭉개져요. 그래서 Iosevka의 실제 Regular 400과 Bold 700을 썼어요. 한글 굵기는 영문 H와 한글 ㅁ의 획 두께를 재서 골랐어요. 두 글자의 기준 획 차이가 3% 안으로 들어왔어요.</p>
-        <p>받침 왼쪽 아래 모서리를 처음 둥글게 다듬고, 작은 크기용 힌팅도 넣었어요. 힌팅은 규칙으로 자동 생성한 실험 단계예요. 두 굵기와 8개 크기로 현대 한글 11,172자와 출력 가능한 ASCII 95자를 FreeType 엄격 모드로 그렸어요. 모두 180,272번이었고 오류가 없는 것을 확인한 뒤 공개했어요.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.4.0"><span class="v">0.4.0</span> 한글이 무거웠어요</a></h3>
-        <p>써 보니 한글이 무겁고, 영문보다 글자 사이가 벌어져 보인다는 의견이 나왔어요. 한글 가로:세로 비율 목표를 0.85에서 0.884로 높이고 더 가는 굵기를 골랐어요. 한글 기준 획은 영문 H의 92.5%를 목표로 잡았어요.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.4.1"><span class="v">0.4.1</span> 받침 모서리를 더 둥글게</a></h3>
-        <p>반경을 키우고, 짧은 직선 때문에 빠졌던 겹받침까지 넣었어요. 대상은 ㄴ, ㄷ, ㄹ, ㅁ, ㅂ과 이 자음이 왼쪽에 오는 겹받침 15종, 굵기마다 5,985자예요. 14px 화면에서 반경은 약 1.2px(Regular), 1.6px(Bold)이에요. 작은 크기에서는 둥글기가 거의 드러나지 않을 수 있어요.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.4.2"><span class="v">0.4.2</span> 영문 끝이 너무 말려 있었어요</a></h3>
-        <p>한글을 고치고 나니 영문 <code>f t r j l J</code>의 끝이 너무 말려 보였어요. 꺾이는 부분을 짧은 원호로 다시 그리고, <code>r</code>은 끝이 덜 말린 대체 자형으로 바꿨어요. 한글 윤곽과 힌팅은 이전 버전과 바이트 단위로 같은지 확인했어요.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.0"><span class="v">0.5.0</span> Fira Code 리거처를 가져왔어요</a></h3>
-        <p>Fira Code 6.2의 연산자와 구두점 문맥 치환 규칙을 원본의 예외 규칙까지 옮겼어요. 영문과 숫자에 대한 특수 치환은 가져오지 않았어요. 가져온 글리프는 Sunshine Mono의 칸 너비, 획 두께, 연산자 중심선에 맞춰 다시 조정했어요.</p>
-      </li>
-      <li>
-        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.1"><span class="v">0.5.1</span> 작은 크기에서 받침이 붙어 보였어요</a></h3>
-        <p><span lang="ko">뿔</span>, <span lang="ko">뚫</span>처럼 획이 많은 글자는 12~16px에서 뭉쳐 보여요. 글자를 줄이거나 가늘게 만들면 획이 약해져요. 그래서 크기는 그대로 두고 받침을 내리고 좌우 부품을 벌렸어요. Regular 5,927자, Bold 5,770자를 조정했어요. 이 수치는 바뀐 글자 수이고, 읽는 속도를 잰 결과는 아니에요.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="status" id="status" aria-labelledby="status-title">
-    <h2 id="status-title">지금 상태</h2>
-    <ul>
-      <li><strong>먼저 다듬는 곳</strong>: macOS의 VS Code와 터미널이에요. 그다음이 Windows예요.</li>
-      <li><strong>검증한 것</strong>: FreeType 엄격 렌더링(두 굵기, 8개 크기, 합계 180,272회)과 macOS CoreText 표본 검증을 마쳤어요.</li>
-      <li><strong>남은 것</strong>: 앱별 실제 사용 검증, Windows DirectWrite 검증, 오래 써 본 뒤 Regular와 Bold 균형 확정은 아직이에요.</li>
-      <li><strong>한글 힌팅</strong>: 실험 단계예요. 모든 글자를 손으로 조정하지는 않았어요.</li>
-    </ul>
-    <p class="note">문제를 찾으면 <a href="https://github.com/bryannamd/sunshine-mono/issues">GitHub 이슈</a>로 알려 주세요.</p>
-  </section>
-
   <section class="license" id="license" aria-labelledby="license-title">
     <h2 id="license-title">출처와 라이선스</h2>
-    <p>폰트는 <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>을 따라요. 원천 서체는 <a href="https://github.com/be5invis/Iosevka">Iosevka</a>, <a href="https://github.com/adobe-fonts/source-han-sans">Source Han Sans</a>, <a href="https://github.com/tonsky/FiraCode">Fira Code</a>예요.</p>
-    <p>원천 서체 제작자와 공식으로 협업했거나 제작자의 보증을 받은 폰트는 아니에요.</p>
+    <p><a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>을 따라요. 개인 프로젝트든 회사 업무든 무료로 쓸 수 있어요. <a href="https://github.com/be5invis/Iosevka">Iosevka</a>, <a href="https://github.com/adobe-fonts/source-han-sans">Source Han Sans</a>, <a href="https://github.com/tonsky/FiraCode">Fira Code</a>를 바탕으로 만들었어요.</p>
+    <p>세 원천 서체 제작자와 협업했거나 공식 보증을 받은 폰트는 아니에요.</p>
     <p class="note">이 사이트의 웹폰트 라이선스: <a href="fonts/NOTICE.txt">NOTICE</a>, <a href="fonts/licenses/iosevka-OFL.txt">Iosevka OFL</a>, <a href="fonts/licenses/source-han-OFL.txt">Source Han OFL</a>, <a href="fonts/licenses/fira-OFL.txt">Fira Code OFL</a></p>
   </section>
 </main>

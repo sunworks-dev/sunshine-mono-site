@@ -10,11 +10,12 @@ Sunshine Mono(햇살코드) 폰트 소개 사이트예요. 예정 주소는 [fon
 - `public/styles.css`: 시각 규칙과 `@font-face`
 - `public/app.js`: 써 보기 조작(크기·굵기·배경·리거처)과 설정 복사
 - `public/fonts/`: 직접 호스팅하는 웹폰트(WOFF2), `NOTICE.txt`, OFL 라이선스(`licenses/`)
+- `public/overlays/`: 고친 기록의 겹침 그림(SVG). `scripts/build-overlays.py`가 만들어요.
 
 ## 로컬 실행
 
 ```sh
-python3 -m http.server 4323 --directory public
+python3 -m http.server 4323 --bind 127.0.0.1 --directory public
 ```
 
 `http://localhost:4323`에서 확인해요.
@@ -42,6 +43,17 @@ python3 scripts/subset-fonts.py $SRC   # fonttools, brotli 필요
 3. 버전 이력에 새 항목
 
 OFL 조건에 따라 웹폰트와 라이선스 파일을 함께 배포해요. 라이선스 파일이 새 버전에서 늘거나 바뀌면 `index.html`의 라이선스 링크도 맞춰요.
+
+## 겹침 그림 다시 만들기
+
+고친 기록의 그림은 버전별 실제 폰트 윤곽을 겹친 SVG예요. 이전 버전은 점선, 이후 버전은 노랑 채움이고, 두 윤곽의 차이 영역에 주홍 원을 그려요.
+
+```sh
+# fontTools, uharfbuzz, skia-pathops 필요(폰트 저장소의 .venv에 있음)
+../../../../tools/SunshineMono/.venv/bin/python scripts/build-overlays.py ../../../../tools/SunshineMono
+```
+
+그림에 쓰는 글자, 버전, alt 문구는 스크립트 위쪽 `FIGS`에 있어요. alt는 `docs/copy-v2.md`와 같게 맞춰요. 그림 크기가 바뀌면 `index.html`의 `width`·`height`·`max-width`도 고쳐요.
 
 ## 배포와 도메인
 
