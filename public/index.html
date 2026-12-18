@@ -35,7 +35,7 @@
 
 <main id="main">
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <p class="version">v0.5.1 · SunWorks</p>
+    <p class="version">v0.5.2 · SunWorks</p>
     <h1 id="hero-title" class="grid-text">
       <span class="hero-en">Sunshine Mono</span>
       <span class="hero-ko">햇살코드</span>
@@ -44,7 +44,7 @@
       <p class="tagline">한글 주석이 혼자 튀지 않게.</p>
       <p class="lead">영문 코드는 가늘고 촘촘한데, 옆에 단 한글 주석만 혼자 굵고 헐렁해 보여요. 자꾸 거슬려서 직접 만든 한영 고정폭 폰트예요. 영문 1칸에 한글 2칸이라, 한글 변수를 섞어도 세로줄이 안 밀려요.</p>
       <div class="actions">
-        <a class="btn btn-ink" href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.1">v0.5.1 내려받기</a>
+        <a class="btn btn-ink" href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.2">v0.5.2 내려받기</a>
         <a class="btn btn-line" href="https://github.com/bryannamd/sunshine-mono">GitHub에서 소스 보기</a>
       </div>
     </div>
@@ -266,6 +266,14 @@ let ok   = true;</code></pre>
           </figcaption>
         </figure>
       </li>
+      <li>
+        <h3><a href="https://github.com/bryannamd/sunshine-mono/releases/tag/v0.5.2"><span class="v">0.5.2</span> <span class="t">macOS 파일 이름의 한글이 흩어져 보였어요</span></a></h3>
+        <dl class="fix">
+          <dt>거슬린 것</dt>
+          <dd>macOS에서 만든 한글 파일 이름이 터미널에서 <code>ㅇ ㅁ ㅈ</code>처럼 낱자로 흩어져 보인다는 <a href="https://github.com/bryannamd/sunshine-mono/issues/1">제보</a>를 받았어요. macOS는 파일 이름의 한글을 초성·중성·종성으로 나눠 저장하는데(NFD), 폰트에 이 낱자를 한 글자로 합치는 규칙이 빠져 있었어요.</dd>
+          <dt>고친 것</dt>
+          <dd>낱자를 완성형 글자로 합치는 규칙을 넣었어요. 현대 한글 11,172자가 모두 대상이에요. macOS 글자 조합 엔진(CoreText)으로 11,172자를 전부 돌려 봤고, 한글 뒤에 오는 리거처도 0.5.1과 같은지 검사했어요. 글자 모양과 폭은 바뀌지 않았어요.</dd>
+        </dl>
     </ol>
   </section>
 
